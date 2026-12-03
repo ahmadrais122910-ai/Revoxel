@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "gpulod",
+  "version": "${version}",
+  "name": "GPU LOD Lite",
+  "description": "LOD chunk jarak jauh berbasis GPU (gaya Voxy). Universal, auto-boost Adreno 600/700/800 + sinkronisasi Adrium.",
+  "authors": ["Anda"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.gpulod.LodMod"],
+    "modmenu": ["com.gpulod.LodModMenu"]
+  },
+  "mixins": ["gpulod.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": { "modmenu": "*", "adrium": "*", "sodium": "*", "iris": "*" }
+}
