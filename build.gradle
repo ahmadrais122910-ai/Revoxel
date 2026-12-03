@@ -6,14 +6,9 @@ version = project.mod_version
 group = 'com.gpulod'
 base { archivesName = 'gpulod' }
 
-repositories {
-    maven { url = 'https://maven.terraformersmc.com/releases/' }
-}
-
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 }
 
 processResources {
@@ -23,3 +18,8 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach { options.release = 25 }
 java { withSourcesJar() }
+
+// Stub Mod Menu hanya untuk kompilasi: jangan dikemas ke jar agar tidak bentrok dengan Mod Menu asli.
+tasks.withType(Jar).configureEach {
+    exclude 'com/terraformersmc/**'
+}
